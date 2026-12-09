@@ -53,6 +53,42 @@ namespace Redfish
             }
         }
 
+        /// <summary>
+        /// True when the share is read-only, i.e. clients may open files for reading only
+        /// and cannot modify, create or delete anything.
+        /// </summary>
+        public bool ReadOnly
+        {
+            get { return (this.WriteAccess == null || this.WriteAccess.Count == 0); }
+        }
+
+        /// <summary>
+        /// Switches the share between read-only and full access (read, write and create).
+        /// Full access keeps the same accounts that may read the share.
+        /// </summary>
+        public void SetReadOnly(bool readOnly)
+        {
+            if (readOnly)
+            {
+                this.WriteAccess = new List<string>();
+            }
+            else
+            {
+                List<string> writeAccess = new List<string>();
+                if (this.ReadAccess != null && this.ReadAccess.Count > 0)
+                {
+                    writeAccess.AddRange(this.ReadAccess);
+                }
+                else
+                {
+                    writeAccess.Add("*");
+                }
+                this.WriteAccess = writeAccess;
+            }
+
+            OnPropertyChanged("ReadOnly");
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         public ShareSettings(string shareName, string sharePath, List<string> readAccess, List<string> writeAccess)

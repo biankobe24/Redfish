@@ -55,6 +55,12 @@ SMB 3.0.2 / 3.1.1, and it supports SMB3 signing (AES-CMAC) but not SMB3 encrypti
 (AES-CCM transform messages), so a client that requires encrypted SMB cannot connect. Changing the
 setting requires a server restart because the dialect is chosen during negotiate.
 
+Each share carries an access mode, selectable from the **Access** drop-down once a share is highlighted:
+**Read-only** publishes the share with an empty write list, so clients can browse and read but cannot
+write, create or delete; **Full access** grants the same accounts read, write and create rights.
+The mode is stored as the share's `<WriteAccess>` node (empty means read-only) and takes effect when
+the server restarts.
+
 Registration uses the quoted absolute path to `Redfish.exe` with `--service`, automatic startup,
 and LocalSystem for newly installed services. Updating an existing service preserves its account.
 Registration does not start the service. Keep the executable and its dependencies at the registered location.

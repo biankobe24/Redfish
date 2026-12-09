@@ -19,6 +19,7 @@ Redfish is written in C# and requires .NET Framework 4.8 or later. You can:
 - Turn server logging on or off; when disabled no activity logs are written to disk.
 - Give a shared folder a different alias, so clients connect to `\\server\alias` instead of the folder name.
 - Negotiate SMB 2.0.2 / 2.1 / 3.0, with SMB3 switched on by default.
+- Choose per share between read-only and full (read / write / create) access.
 
 The interface is available in English, Simplified Chinese, Japanese, and German.
 

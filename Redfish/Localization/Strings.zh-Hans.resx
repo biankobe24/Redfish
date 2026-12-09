@@ -69,4 +69,12 @@
   <data name="EnableSMB3" xml:space="preserve"><value>启用 SMB3</value></data>
   <data name="EnableSMB3Tip" xml:space="preserve"><value>对支持 SMB3 的客户端协商 SMB 3.0；同时保留 SMB 2.0.2 / 2.1 作为兼容回退。</value></data>
   <data name="SMB3SavedRestart" xml:space="preserve"><value>SMB3 设置已保存，重启共享后生效。</value></data>
+  <data name="AccessMode" xml:space="preserve"><value>访问权限</value></data>
+  <data name="AccessModeTip" xml:space="preserve"><value>只读：客户端只能浏览和读取文件；完全访问：还可写入、创建、删除文件。</value></data>
+  <data name="AccessReadOnly" xml:space="preserve"><value>只读</value></data>
+  <data name="AccessFull" xml:space="preserve"><value>完全访问</value></data>
+  <data name="AccessModeSavedRestart" xml:space="preserve"><value>权限已保存，重启共享后生效。</value></data>
+  <data name="AccessModeSaveFailed" xml:space="preserve"><value>无法保存权限设置。
+
+{0}</value></data>
 </root>

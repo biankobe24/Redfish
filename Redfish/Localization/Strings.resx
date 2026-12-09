@@ -69,4 +69,12 @@
   <data name="EnableSMB3" xml:space="preserve"><value>Enable SMB3</value></data>
   <data name="EnableSMB3Tip" xml:space="preserve"><value>Negotiate SMB 3.0 with clients that support it. SMB 2.0.2 / 2.1 stays available as a fallback.</value></data>
   <data name="SMB3SavedRestart" xml:space="preserve"><value>SMB3 setting saved. Restart the server for it to take effect.</value></data>
+  <data name="AccessMode" xml:space="preserve"><value>Access</value></data>
+  <data name="AccessModeTip" xml:space="preserve"><value>Read-only lets clients browse and open files; Full access also allows writing, creating and deleting.</value></data>
+  <data name="AccessReadOnly" xml:space="preserve"><value>Read-only</value></data>
+  <data name="AccessFull" xml:space="preserve"><value>Full access</value></data>
+  <data name="AccessModeSavedRestart" xml:space="preserve"><value>Access saved. Restart the server for it to take effect.</value></data>
+  <data name="AccessModeSaveFailed" xml:space="preserve"><value>Could not save the access setting.
+
+{0}</value></data>
 </root>

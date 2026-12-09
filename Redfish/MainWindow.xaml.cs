@@ -33,6 +33,7 @@ namespace Redfish
         private List<ShareSettings> m_sharesSettings;
         private bool m_standaloneRunning;
         private bool m_uiReady;
+        private bool m_accessComboLoading;
 
         public MainWindow()
         {
@@ -169,6 +170,7 @@ namespace Redfish
 
             m_sharesSettings = this.GetShareSettings();
             this.shares_listbox.ItemsSource = m_sharesSettings;
+            SyncAccessComboBox();
 
             int port = SettingsHelper.ReadServerPort();
             this.port_textbox.Text = port.ToString();
@@ -424,6 +426,72 @@ namespace Redfish
             }
             this.shares_listbox.Items.Refresh();
             SettingsHelper.WriteSharesSettings(this.m_sharesSettings);
+        }
+
+        private void SharesListbox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            SyncAccessComboBox();
+        }
+
+        private void SyncAccessComboBox()
+        {
+            ShareSettings share = this.shares_listbox.SelectedItem as ShareSettings;
+            m_accessComboLoading = true;
+            try
+            {
+                this.access_combobox.IsEnabled = share != null;
+                if (share == null)
+                {
+                    this.access_combobox.SelectedIndex = -1;
+                }
+                else
+                {
+                    this.access_combobox.SelectedIndex = share.ReadOnly ? 0 : 1;
+                }
+            }
+            finally
+            {
+                m_accessComboLoading = false;
+            }
+        }
+
+        private void AccessComboBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (m_accessComboLoading || this.access_combobox.SelectedIndex < 0)
+            {
+                return;
+            }
+
+            ShareSettings share = this.shares_listbox.SelectedItem as ShareSettings;
+            if (share == null)
+            {
+                return;
+            }
+
+            bool readOnly = (this.access_combobox.SelectedIndex == 0);
+            if (share.ReadOnly == readOnly)
+            {
+                return;
+            }
+
+            try
+            {
+                share.SetReadOnly(readOnly);
+                this.shares_listbox.Items.Refresh();
+                SettingsHelper.WriteSharesSettings(this.m_sharesSettings);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Strings.Current.Format("AccessModeSaveFailed", ex.Message), Strings.Current["Error"]);
+                SyncAccessComboBox();
+                return;
+            }
+
+            // The share is built with its access lists when the server starts.
+            if (m_standaloneRunning || (this.service_checkbox.IsChecked ?? false))
+            {
+                MessageBox.Show(Strings.Current["AccessModeSavedRestart"], Strings.Current["Info"]);
+            }
         }
 
         private void AliasButton_Click(object sender, RoutedEventArgs e)

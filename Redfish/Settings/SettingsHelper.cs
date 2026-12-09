@@ -177,7 +177,7 @@ namespace Redfish
 
                 StringBuilder writeAccounts = new StringBuilder();
                 i = 0;
-                foreach (string account in share.ReadAccess)
+                foreach (string account in share.WriteAccess)
                 {
                     if (i > 0)
                     {
