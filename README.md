@@ -6,7 +6,8 @@ Redfish provides an alternative to Windows file sharing, with a desktop interfac
 
 ## Screenshot
 
-![Redfish SMB server interface](screenshot_1.PNG)
+<img width="796" height="470" alt="ScreenShot_2026-12-09_105104_534" src="https://github.com/user-attachments/assets/612f2eae-7e84-4606-bc4b-145b0dfcd2d8" />
+
 
 ## How it works
 
