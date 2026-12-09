@@ -19,6 +19,7 @@ using System.Diagnostics;
 using System.Security.Principal;
 using System.ServiceProcess;
 using Redfish.About;
+using Redfish.Shares;
 using System.Threading.Tasks;
 using Strings = Redfish.Localization.Localization;
 
@@ -101,10 +102,11 @@ namespace Redfish
 
             m_sharesSettings = this.GetShareSettings();
             this.shares_listbox.ItemsSource = m_sharesSettings;
-            this.shares_listbox.DisplayMemberPath = "SharePath";
 
             int port = SettingsHelper.ReadServerPort();
             this.port_textbox.Text = port.ToString();
+
+            this.log_checkbox.IsChecked = SettingsHelper.ReadLogEnabled();
 
             RefreshServiceState();
         }
@@ -227,8 +229,13 @@ namespace Redfish
                 m_server = new RedfishSMBServer(shares, securityProvider);
                 m_logWriter = new LogWriter();
                 // The provided logging mechanism will synchronously write to the disk during server activity.
-                // To maximize server performance, you can disable logging by commenting out the following line.
-                m_server.LogEntryAdded += new EventHandler<LogEntry>(m_logWriter.OnLogEntryAdded);
+                // The checkbox below controls it, and the choice is saved to Settings.xml.
+                bool logEnabled = this.log_checkbox.IsChecked ?? true;
+                m_logWriter.Enabled = logEnabled;
+                if (logEnabled)
+                {
+                    m_server.LogEntryAdded += new EventHandler<LogEntry>(m_logWriter.OnLogEntryAdded);
+                }
 
                 try
                 {
@@ -321,6 +328,8 @@ namespace Redfish
                 {
                     folderName = folderPath.Substring(0,1);
                 }
+                // A folder may already be shared; keep the published names unique.
+                folderName = CommonUtils.MakeUniqueShareName(folderName, this.GetShareNames());
 
                 List<string> permissionList = new List<string>();
                 permissionList.Add("*");
@@ -346,6 +355,90 @@ namespace Redfish
             }
             this.shares_listbox.Items.Refresh();
             SettingsHelper.WriteSharesSettings(this.m_sharesSettings);
+        }
+
+        private void AliasButton_Click(object sender, RoutedEventArgs e)
+        {
+            ShareSettings share = this.shares_listbox.SelectedItem as ShareSettings;
+            if (share == null)
+            {
+                MessageBox.Show(Strings.Current["ShareAliasSelectShare"], Strings.Current["Info"]);
+                return;
+            }
+
+            EditShareAlias(share);
+        }
+
+        private void SharesListbox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            ShareSettings share = this.shares_listbox.SelectedItem as ShareSettings;
+            if (share != null)
+            {
+                EditShareAlias(share);
+            }
+        }
+
+        /// <summary>
+        /// Lets the user rename the share that clients connect to, without touching the folder on disk.
+        /// </summary>
+        private void EditShareAlias(ShareSettings share)
+        {
+            List<string> otherAliases = new List<string>();
+            foreach (ShareSettings otherShare in this.m_sharesSettings)
+            {
+                if (!object.ReferenceEquals(otherShare, share))
+                {
+                    otherAliases.Add(otherShare.ShareName);
+                }
+            }
+
+            EditShareAliasWindow dialog = new EditShareAliasWindow(share.SharePath, share.ShareName, otherAliases);
+            dialog.Owner = this;
+            if (dialog.ShowDialog() != true)
+            {
+                return;
+            }
+
+            share.ShareName = dialog.ShareAlias;
+            this.shares_listbox.Items.Refresh();
+            SettingsHelper.WriteSharesSettings(this.m_sharesSettings);
+
+            if (m_standaloneRunning || (this.service_checkbox.IsChecked ?? false))
+            {
+                MessageBox.Show(Strings.Current["ShareAliasSavedRestart"], Strings.Current["Info"]);
+            }
+        }
+
+        private List<string> GetShareNames()
+        {
+            List<string> names = new List<string>();
+            if (this.m_sharesSettings != null)
+            {
+                foreach (ShareSettings share in this.m_sharesSettings)
+                {
+                    names.Add(share.ShareName);
+                }
+            }
+            return names;
+        }
+
+        private void LogCheckbox_Click(object sender, RoutedEventArgs e)
+        {
+            bool logEnabled = this.log_checkbox.IsChecked ?? false;
+            try
+            {
+                SettingsHelper.WriteLogEnabled(logEnabled);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Strings.Current.Format("LogSettingSaveFailed", ex.Message), Strings.Current["Error"]);
+            }
+
+            // Apply immediately to the running standalone server, if any.
+            if (m_logWriter != null)
+            {
+                m_logWriter.Enabled = logEnabled;
+            }
         }
 
         private async void ServiceCheckbox_Click(object sender, RoutedEventArgs e)

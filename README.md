@@ -15,6 +15,8 @@ Redfish is written in C# and requires .NET Framework 4.8 or later. You can:
 - Share folders using a standalone application.
 - Run file sharing in the background as a Windows service.
 - Configure shared folders, a user account, and a custom service port.
+- Turn server logging on or off; when disabled no activity logs are written to disk.
+- Give a shared folder a different alias, so clients connect to `\\server\alias` instead of the folder name.
 
 The interface is available in English, Simplified Chinese, Japanese, and German.
 

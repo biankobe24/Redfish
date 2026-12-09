@@ -48,4 +48,22 @@
   <data name="LanguageSaveFailed" xml:space="preserve"><value>无法保存语言设置。
 
 {0}</value></data>
+  <data name="EnableLogging" xml:space="preserve"><value>启用日志</value></data>
+  <data name="EnableLoggingTip" xml:space="preserve"><value>把服务器活动记录写入程序所在目录的 Logs 文件夹。取消勾选后不再写入日志。</value></data>
+  <data name="LogSettingSaveFailed" xml:space="preserve"><value>无法保存日志设置。
+
+{0}</value></data>
+  <data name="SetAlias" xml:space="preserve"><value>别名</value></data>
+  <data name="SetAliasTip" xml:space="preserve"><value>修改客户端访问此文件夹所用的名称（\\服务器\别名）。</value></data>
+  <data name="ShareAliasTitle" xml:space="preserve"><value>共享别名</value></data>
+  <data name="SharePath" xml:space="preserve"><value>文件夹</value></data>
+  <data name="ShareAliasLabel" xml:space="preserve"><value>别名（共享名）</value></data>
+  <data name="ShareAliasHint" xml:space="preserve"><value>客户端看到的共享名称，也就是 \\服务器\别名 中的别名。建议使用字母、数字、空格、下划线和连字符。</value></data>
+  <data name="ShareAliasRequired" xml:space="preserve"><value>别名不能为空。</value></data>
+  <data name="ShareAliasInvalid" xml:space="preserve"><value>别名不能包含 \ / : * ? &quot; &lt; &gt; |，不能以点或空格结尾，且不超过 80 个字符。</value></data>
+  <data name="ShareAliasDuplicate" xml:space="preserve"><value>其他共享已经使用了这个别名。</value></data>
+  <data name="ShareAliasSelectShare" xml:space="preserve"><value>请先在列表中选择一个共享。</value></data>
+  <data name="ShareAliasSavedRestart" xml:space="preserve"><value>别名已保存，重启共享后生效。</value></data>
+  <data name="OK" xml:space="preserve"><value>确定</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
 </root>

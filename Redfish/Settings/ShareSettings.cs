@@ -8,17 +8,52 @@ using SMBLibrary.Server;
 using SMBLibrary.Win32;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 
 namespace Redfish
 {
-    public class ShareSettings
+    public class ShareSettings : INotifyPropertyChanged
     {
         public List<string> ReadAccess;
         public List<string> WriteAccess;
 
-        public string ShareName { get; set; }
-        public string SharePath { get; set; }
+        private string m_shareName;
+        private string m_sharePath;
+
+        /// <summary>
+        /// The alias clients use to reach this folder, i.e. the last segment of \\server\alias.
+        /// Renaming it here changes the name the SMB server publishes.
+        /// </summary>
+        public string ShareName
+        {
+            get { return m_shareName; }
+            set
+            {
+                if (m_shareName == value)
+                {
+                    return;
+                }
+                m_shareName = value;
+                OnPropertyChanged("ShareName");
+            }
+        }
+
+        public string SharePath
+        {
+            get { return m_sharePath; }
+            set
+            {
+                if (m_sharePath == value)
+                {
+                    return;
+                }
+                m_sharePath = value;
+                OnPropertyChanged("SharePath");
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
 
         public ShareSettings(string shareName, string sharePath, List<string> readAccess, List<string> writeAccess)
         {
@@ -26,6 +61,15 @@ namespace Redfish
             SharePath = sharePath;
             ReadAccess = readAccess;
             WriteAccess = writeAccess;
+        }
+
+        private void OnPropertyChanged(string propertyName)
+        {
+            PropertyChangedEventHandler handler = this.PropertyChanged;
+            if (handler != null)
+            {
+                handler(this, new PropertyChangedEventArgs(propertyName));
+            }
         }
 
         public FileSystemShare InitializeShare()

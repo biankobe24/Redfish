@@ -47,11 +47,13 @@ namespace Redfish
             UserCollection users = null;
             List<ShareSettings> sharesSettings = null;
             int port = SettingsHelper.DefaultPort;
+            bool logEnabled = true;
             try
             {
                 users = SettingsHelper.ReadUserSettings();
                 sharesSettings = SettingsHelper.ReadSharesSettings();
                 port = SettingsHelper.ReadServerPort();
+                logEnabled = SettingsHelper.ReadLogEnabled();
             }
             catch
             {
@@ -71,8 +73,12 @@ namespace Redfish
             GSSProvider securityProvider = new GSSProvider(authenticationMechanism);
             m_server = new RedfishSMBServer(shares, securityProvider);
             // The provided logging mechanism will synchronously write to the disk during server activity.
-            // To maximize server performance, you can disable logging by commenting out the following line.
-            m_server.LogEntryAdded += new EventHandler<LogEntry>(m_logWriter.OnLogEntryAdded);
+            // Logging can be turned off in the Redfish window (or Settings.xml -> Settings/Logging Enabled="false").
+            m_logWriter.Enabled = logEnabled;
+            if (logEnabled)
+            {
+                m_server.LogEntryAdded += new EventHandler<LogEntry>(m_logWriter.OnLogEntryAdded);
+            }
 
             try
             {

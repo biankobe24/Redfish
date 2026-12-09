@@ -30,6 +30,20 @@ waits for it to finish, and saves the setting after success. Checking installs t
 unchecking stops and uninstalls it. Starting and stopping from the main window still require running
 the main window as administrator.
 
+The **Enable logging** checkbox controls whether server activity is written to the `Logs` folder
+next to `Redfish.exe` (one file per day, `yyyy-mm-dd.log`). The choice is stored in `Settings.xml`
+as `<Logging Enabled="true" />` or `Enabled="false"` under `Settings`. Clearing the checkbox
+stops all log writing, including the per-operation disk sync, which is the cheapest way to avoid log
+growth on a busy share. For the standalone application the change takes effect immediately; a running
+Windows service picks up the saved setting on its next start.
+
+Shares are published under their alias: the `Name` attribute of each `<Shared>` node in
+`Settings.xml`. The main window lists the alias above the folder path. Double-click a row, or select
+it and press **Alias**, to rename it without moving the folder. Aliases must be unique (compared
+case-insensitively), no longer than 80 characters, cannot end with a dot or a space, and cannot contain
+`\ / : * ? " < > |`. Adding a folder whose name is already in use gets a numbered alias such as
+`Photos (2)`. A renamed alias takes effect when the server is restarted.
+
 Registration uses the quoted absolute path to `Redfish.exe` with `--service`, automatic startup,
 and LocalSystem for newly installed services. Updating an existing service preserves its account.
 Registration does not start the service. Keep the executable and its dependencies at the registered location.

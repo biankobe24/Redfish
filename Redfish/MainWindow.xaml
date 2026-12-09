@@ -28,14 +28,27 @@
             <StackPanel Margin="0,15,15,0" Orientation="Horizontal" Height="17">
                 <CheckBox x:Name="service_checkbox" Content="{Binding [RunAsService], Source={x:Static loc:Localization.Current}}" Margin="110,0,0,0" Click="ServiceCheckbox_Click"/>
             </StackPanel>
+            <StackPanel Margin="0,12,15,0" Orientation="Horizontal" Height="17">
+                <CheckBox x:Name="log_checkbox" Content="{Binding [EnableLogging], Source={x:Static loc:Localization.Current}}" Margin="110,0,0,0" Click="LogCheckbox_Click" ToolTip="{Binding [EnableLoggingTip], Source={x:Static loc:Localization.Current}}"/>
+            </StackPanel>
         </StackPanel>
         <StackPanel Margin="0,40,30,0" Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Top" Grid.Column="1">
             <StackPanel Orientation="Horizontal" Height="114" HorizontalAlignment="Right">
                 <Label Content="{Binding [Shares], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <ListBox x:Name="shares_listbox" HorizontalAlignment="Left" Height="114" VerticalAlignment="Top" Width="223"/>
+                <ListBox x:Name="shares_listbox" HorizontalAlignment="Left" Height="114" VerticalAlignment="Top" Width="245" MouseDoubleClick="SharesListbox_MouseDoubleClick">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,1,0,1">
+                                <TextBlock Text="{Binding ShareName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding SharePath}" FontSize="10" Foreground="Gray" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
             </StackPanel>
             <StackPanel Margin="0,10,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="{Binding [Add], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" Width="75" VerticalAlignment="Top" Click="AddShareButton_Click"/>
+                <Button Content="{Binding [SetAlias], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" Width="75" VerticalAlignment="Top" Margin="5,0,0,0" Click="AliasButton_Click" ToolTip="{Binding [SetAliasTip], Source={x:Static loc:Localization.Current}}"/>
                 <Button Content="{Binding [Remove], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" Width="75" VerticalAlignment="Top" Margin="5,0,0,0" Click="RemoveShareButton_Click"/>
             </StackPanel>
 

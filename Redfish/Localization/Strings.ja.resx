@@ -48,4 +48,22 @@
   <data name="LanguageSaveFailed" xml:space="preserve"><value>言語設定を保存できませんでした。
 
 {0}</value></data>
+  <data name="EnableLogging" xml:space="preserve"><value>ログを記録</value></data>
+  <data name="EnableLoggingTip" xml:space="preserve"><value>サーバーの動作を実行ファイルと同じフォルダーの Logs に書き込みます。オフにするとログは書き込まれません。</value></data>
+  <data name="LogSettingSaveFailed" xml:space="preserve"><value>ログ設定を保存できませんでした。
+
+{0}</value></data>
+  <data name="SetAlias" xml:space="preserve"><value>別名</value></data>
+  <data name="SetAliasTip" xml:space="preserve"><value>クライアントがこのフォルダーに接続するときの名前（\\サーバー\別名）を変更します。</value></data>
+  <data name="ShareAliasTitle" xml:space="preserve"><value>共有の別名</value></data>
+  <data name="SharePath" xml:space="preserve"><value>フォルダー</value></data>
+  <data name="ShareAliasLabel" xml:space="preserve"><value>別名（共有名）</value></data>
+  <data name="ShareAliasHint" xml:space="preserve"><value>SMB クライアントが参照する共有名、\\サーバー\別名 の別名部分です。英数字、スペース、アンダースコア、ハイフンの使用を推奨します。</value></data>
+  <data name="ShareAliasRequired" xml:space="preserve"><value>別名を入力してください。</value></data>
+  <data name="ShareAliasInvalid" xml:space="preserve"><value>別名に \ / : * ? &quot; &lt; &gt; | は使用できません。ドットやスペースで終わる名前、80 文字を超える名前も使用できません。</value></data>
+  <data name="ShareAliasDuplicate" xml:space="preserve"><value>この別名は他の共有で使用されています。</value></data>
+  <data name="ShareAliasSelectShare" xml:space="preserve"><value>一覧から共有を選択してください。</value></data>
+  <data name="ShareAliasSavedRestart" xml:space="preserve"><value>別名を保存しました。有効にするには共有を再起動してください。</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
 </root>

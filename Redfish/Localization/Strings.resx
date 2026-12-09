@@ -48,4 +48,22 @@
   <data name="LanguageSaveFailed" xml:space="preserve"><value>Could not save the language preference.
 
 {0}</value></data>
+  <data name="EnableLogging" xml:space="preserve"><value>Enable logging</value></data>
+  <data name="EnableLoggingTip" xml:space="preserve"><value>Write server activity to the Logs folder next to the executable. Disable it to stop writing logs.</value></data>
+  <data name="LogSettingSaveFailed" xml:space="preserve"><value>Could not save the logging setting.
+
+{0}</value></data>
+  <data name="SetAlias" xml:space="preserve"><value>Alias</value></data>
+  <data name="SetAliasTip" xml:space="preserve"><value>Set the name clients use to reach this folder (\\server\alias).</value></data>
+  <data name="ShareAliasTitle" xml:space="preserve"><value>Share alias</value></data>
+  <data name="SharePath" xml:space="preserve"><value>Folder</value></data>
+  <data name="ShareAliasLabel" xml:space="preserve"><value>Alias (share name)</value></data>
+  <data name="ShareAliasHint" xml:space="preserve"><value>The name SMB clients see, i.e. the alias in \\server\alias. Letters, digits, spaces, underscores and hyphens are recommended.</value></data>
+  <data name="ShareAliasRequired" xml:space="preserve"><value>The alias cannot be empty.</value></data>
+  <data name="ShareAliasInvalid" xml:space="preserve"><value>The alias cannot contain \ / : * ? &quot; &lt; &gt; |, must not end with a dot or a space, and is limited to 80 characters.</value></data>
+  <data name="ShareAliasDuplicate" xml:space="preserve"><value>Another share already uses this alias.</value></data>
+  <data name="ShareAliasSelectShare" xml:space="preserve"><value>Select a share in the list first.</value></data>
+  <data name="ShareAliasSavedRestart" xml:space="preserve"><value>Alias saved. Restart the server for the new name to take effect.</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
 </root>

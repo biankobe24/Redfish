@@ -1,0 +1,38 @@
+name: build-exe
+
+# 在 GitHub 的 Windows 云机器上编译，产出可直接下载的 Redfish.exe
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 还原 NuGet 依赖 (SMBLibrary)
+        run: nuget restore Redfish.sln -PackagesDirectory packages -NonInteractive
+
+      - name: 配置 MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: 编译 Release
+        run: msbuild Redfish.sln /t:Rebuild /p:Configuration=Release /m /v:minimal
+
+      - name: 检查产物
+        run: |
+          if (!(Test-Path "Redfish/bin/Release/Redfish.exe")) { throw "Redfish.exe 未生成" }
+          Get-ChildItem Redfish/bin/Release | Select-Object Name, Length
+
+      - name: 打包 zip
+        run: Compress-Archive -Path "Redfish/bin/Release/*" -DestinationPath "Redfish-Release.zip" -Force
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: Redfish-exe
+          path: Redfish-Release.zip
+          if-no-files-found: error

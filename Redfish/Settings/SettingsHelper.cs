@@ -237,6 +237,45 @@ namespace Redfish
             document.Save(settingsFilePath);
         }
 
+        public static bool ReadLogEnabled()
+        {
+            // Logging is on unless the settings file explicitly disables it.
+            bool logEnabled = true;
+            XmlDocument document = ReadSettingsXML();
+            XmlNode loggingNode = document.SelectSingleNode("Settings/Logging");
+            if (loggingNode != null && loggingNode.Attributes["Enabled"] != null)
+            {
+                try
+                {
+                    logEnabled = bool.Parse(loggingNode.Attributes["Enabled"].Value);
+                }
+                catch
+                { }
+            }
+
+            return logEnabled;
+        }
+
+        public static void WriteLogEnabled(bool logEnabled)
+        {
+            XmlDocument document = ReadSettingsXML();
+            XmlNode loggingNode = document.SelectSingleNode("Settings/Logging");
+            if (loggingNode == null)
+            {
+                XmlNode settingsNode = document.SelectSingleNode("Settings");
+                XmlElement aNode = document.CreateElement("Logging");
+                aNode.SetAttribute("Enabled", logEnabled.ToString());
+                settingsNode.AppendChild(aNode);
+            }
+            else if (loggingNode is XmlElement)
+            {
+                ((XmlElement)loggingNode).SetAttribute("Enabled", logEnabled.ToString());
+            }
+
+            string settingsFilePath = GetSettingsFilePath();
+            document.Save(settingsFilePath);
+        }
+
         private static List<string> ReadAccessList(XmlNode node)
         {
             List<string> result = new List<string>();

@@ -18,6 +18,24 @@ namespace Redfish
         private object m_syncLock = new object();
         private FileStream m_logFile;
         private DateTime? m_logFileDate;
+        private volatile bool m_enabled = true;
+
+        /// <summary>
+        /// Gets or sets whether log entries are written to disk.
+        /// When disabled, no log file is opened and nothing is written.
+        /// </summary>
+        public bool Enabled
+        {
+            get { return m_enabled; }
+            set
+            {
+                m_enabled = value;
+                if (!value)
+                {
+                    CloseLogFile();
+                }
+            }
+        }
 
         public LogWriter()
         {
@@ -78,6 +96,11 @@ namespace Redfish
 
         public void WriteLine(string value)
         {
+            if (!m_enabled)
+            {
+                return;
+            }
+
             lock (m_syncLock)
             {
                 OpenLogFile();
@@ -92,7 +115,7 @@ namespace Redfish
 
         public void OnLogEntryAdded(object sender, LogEntry entry)
         {
-            if (entry.Severity != Severity.Trace)
+            if (m_enabled && entry.Severity != Severity.Trace)
             {
                 string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 WriteLine("{0} {1} [{2}] {3}", entry.Severity.ToString().PadRight(12), timestamp, entry.Source, entry.Message);

@@ -48,4 +48,22 @@
   <data name="LanguageSaveFailed" xml:space="preserve"><value>Die Spracheinstellung konnte nicht gespeichert werden.
 
 {0}</value></data>
+  <data name="EnableLogging" xml:space="preserve"><value>Protokollierung aktivieren</value></data>
+  <data name="EnableLoggingTip" xml:space="preserve"><value>Schreibt Serveraktivitäten in den Ordner Logs neben der Programmdatei. Wenn deaktiviert, werden keine Protokolle mehr geschrieben.</value></data>
+  <data name="LogSettingSaveFailed" xml:space="preserve"><value>Die Protokolleinstellung konnte nicht gespeichert werden.
+
+{0}</value></data>
+  <data name="SetAlias" xml:space="preserve"><value>Alias</value></data>
+  <data name="SetAliasTip" xml:space="preserve"><value>Legt den Namen fest, unter dem Clients diesen Ordner erreichen (\\server\alias).</value></data>
+  <data name="ShareAliasTitle" xml:space="preserve"><value>Freigabealias</value></data>
+  <data name="SharePath" xml:space="preserve"><value>Ordner</value></data>
+  <data name="ShareAliasLabel" xml:space="preserve"><value>Alias (Freigabename)</value></data>
+  <data name="ShareAliasHint" xml:space="preserve"><value>Der Name, den SMB-Clients sehen, also der Alias in \\server\alias. Empfohlen sind Buchstaben, Ziffern, Leerzeichen, Unterstriche und Bindestriche.</value></data>
+  <data name="ShareAliasRequired" xml:space="preserve"><value>Der Alias darf nicht leer sein.</value></data>
+  <data name="ShareAliasInvalid" xml:space="preserve"><value>Der Alias darf \ / : * ? &quot; &lt; &gt; | nicht enthalten, nicht mit Punkt oder Leerzeichen enden und höchstens 80 Zeichen lang sein.</value></data>
+  <data name="ShareAliasDuplicate" xml:space="preserve"><value>Dieser Alias wird bereits von einer anderen Freigabe verwendet.</value></data>
+  <data name="ShareAliasSelectShare" xml:space="preserve"><value>Bitte zuerst eine Freigabe in der Liste auswählen.</value></data>
+  <data name="ShareAliasSavedRestart" xml:space="preserve"><value>Alias gespeichert. Starten Sie den Server neu, damit der neue Name wirksam wird.</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
 </root>
