@@ -44,6 +44,10 @@ case-insensitively), no longer than 80 characters, cannot end with a dot or a sp
 `\ / : * ? " < > |`. Adding a folder whose name is already in use gets a numbered alias such as
 `Photos (2)`. A renamed alias takes effect when the server is restarted.
 
+The address picked in the main window is remembered per user: it is stored in the user's own
+settings file, not in `Settings.xml`, and the window falls back to **Any address** when that
+address is no longer present on the machine.
+
 Registration uses the quoted absolute path to `Redfish.exe` with `--service`, automatic startup,
 and LocalSystem for newly installed services. Updating an existing service preserves its account.
 Registration does not start the service. Keep the executable and its dependencies at the registered location.

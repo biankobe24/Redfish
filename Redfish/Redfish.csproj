@@ -158,6 +158,7 @@
     <Compile Include="Settings\SettingsHelper.cs" />
     <Compile Include="Settings\ShareSettings.cs" />
     <Compile Include="Settings\User.cs" />
+    <Compile Include="Settings\UserPreferences.cs" />
     <Compile Include="Settings\UserCollection.cs" />
     <Compile Include="Utils\CommonUtils.cs" />
     <Compile Include="Utils\LogWriter.cs" />

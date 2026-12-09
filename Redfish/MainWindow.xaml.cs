@@ -32,11 +32,78 @@ namespace Redfish
         private LogWriter m_logWriter;
         private List<ShareSettings> m_sharesSettings;
         private bool m_standaloneRunning;
+        private bool m_uiReady;
 
         public MainWindow()
         {
             InitializeComponent();
             this.language_combobox.SelectedValue = Strings.Current.LanguageCode;
+        }
+
+        private void AddressComboBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            // The initial selection set by Window_Loaded is not a user choice.
+            if (!m_uiReady)
+            {
+                return;
+            }
+
+            SaveSelectedAddress();
+        }
+
+        /// <summary>
+        /// Shows the address used last time. Falls back to "Any address" when the saved IP
+        /// is no longer bound to this machine, so the window never opens with nothing selected.
+        /// </summary>
+        private void RestoreSelectedAddress()
+        {
+            string savedAddress = null;
+            try
+            {
+                savedAddress = UserPreferences.Default.ServerAddress;
+            }
+            catch (Exception)
+            {
+                // An unreadable preference must not stop the window from loading.
+            }
+
+            int selectedIndex = 0;
+            if (!CommonUtils.IsEmptyString(savedAddress))
+            {
+                int index = 0;
+                foreach (object item in (IEnumerable)this.address_combobox.ItemsSource)
+                {
+                    KeyValuePair<string, IPAddress> entry = (KeyValuePair<string, IPAddress>)item;
+                    if (string.Equals(entry.Value.ToString(), savedAddress, StringComparison.OrdinalIgnoreCase))
+                    {
+                        selectedIndex = index;
+                        break;
+                    }
+                    index += 1;
+                }
+            }
+
+            this.address_combobox.SelectedIndex = selectedIndex;
+        }
+
+        private void SaveSelectedAddress()
+        {
+            object selectedItem = this.address_combobox.SelectedItem;
+            if (!(selectedItem is KeyValuePair<string, IPAddress>))
+            {
+                return;
+            }
+
+            KeyValuePair<string, IPAddress> entry = (KeyValuePair<string, IPAddress>)selectedItem;
+            try
+            {
+                UserPreferences.Default.ServerAddress = entry.Value.ToString();
+                UserPreferences.Default.Save();
+            }
+            catch (Exception)
+            {
+                // Saving the preference is best effort; the window keeps working without it.
+            }
         }
 
         private void LanguageComboBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
@@ -85,7 +152,7 @@ namespace Redfish
             
             this.address_combobox.ItemsSource = list;
             this.address_combobox.DisplayMemberPath = "Key";
-            this.address_combobox.SelectedIndex = 0;
+            RestoreSelectedAddress();
 
 
             UserCollection users = this.GetUserCollection();
@@ -108,6 +175,7 @@ namespace Redfish
 
             this.log_checkbox.IsChecked = SettingsHelper.ReadLogEnabled();
 
+            m_uiReady = true;
             RefreshServiceState();
         }
 

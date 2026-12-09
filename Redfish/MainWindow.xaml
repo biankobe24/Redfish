@@ -11,7 +11,7 @@
         <StackPanel Margin="20,40,0,0" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.ColumnSpan="2">
             <StackPanel Orientation="Horizontal" Height="25">
                 <Label Content="{Binding [Address], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Right" Width="100"/>
-                <ComboBox x:Name="address_combobox" HorizontalAlignment="Left" Width="120" RenderTransformOrigin="0.5,0.5" Margin="10,0,0,0" VerticalAlignment="Top"/>
+                <ComboBox x:Name="address_combobox" HorizontalAlignment="Left" Width="120" RenderTransformOrigin="0.5,0.5" Margin="10,0,0,0" VerticalAlignment="Top" SelectionChanged="AddressComboBox_SelectionChanged"/>
             </StackPanel>
             <StackPanel Margin="0,15,15,0" Orientation="Horizontal" Height="25">
                 <Label Content="{Binding [Port], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" VerticalAlignment="Top" RenderTransformOrigin="0.991,-0.618" HorizontalContentAlignment="Right" Width="100"/>
