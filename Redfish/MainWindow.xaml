@@ -38,13 +38,19 @@
         <StackPanel Margin="0,40,30,0" Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Top" Grid.Column="1">
             <StackPanel Orientation="Horizontal" Height="114" HorizontalAlignment="Right">
                 <Label Content="{Binding [Shares], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <ListBox x:Name="shares_listbox" HorizontalAlignment="Left" Height="114" VerticalAlignment="Top" Width="245" MouseDoubleClick="SharesListbox_MouseDoubleClick" SelectionChanged="SharesListbox_SelectionChanged">
+                <ListBox x:Name="shares_listbox" HorizontalAlignment="Left" Height="114" VerticalAlignment="Top" Width="245" MouseDoubleClick="SharesListbox_MouseDoubleClick">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Margin="0,1,0,1">
-                                <TextBlock Text="{Binding ShareName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="{Binding SharePath}" FontSize="10" Foreground="Gray" TextTrimming="CharacterEllipsis"/>
-                            </StackPanel>
+                            <DockPanel Margin="0,1,0,1">
+                                <ComboBox DockPanel.Dock="Right" Width="112" FontSize="11" Margin="6,0,0,0" VerticalAlignment="Center" SelectedIndex="{Binding AccessModeIndex, Mode=TwoWay}" ToolTip="{Binding [AccessModeTip], Source={x:Static loc:Localization.Current}}">
+                                    <ComboBoxItem Content="{Binding [AccessReadOnly], Source={x:Static loc:Localization.Current}}"/>
+                                    <ComboBoxItem Content="{Binding [AccessFull], Source={x:Static loc:Localization.Current}}"/>
+                                </ComboBox>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ShareName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding SharePath}" FontSize="10" Foreground="Gray" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </DockPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
@@ -53,13 +59,6 @@
                 <Button Content="{Binding [Add], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" Width="75" VerticalAlignment="Top" Click="AddShareButton_Click"/>
                 <Button Content="{Binding [SetAlias], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" Width="75" VerticalAlignment="Top" Margin="5,0,0,0" Click="AliasButton_Click" ToolTip="{Binding [SetAliasTip], Source={x:Static loc:Localization.Current}}"/>
                 <Button Content="{Binding [Remove], Source={x:Static loc:Localization.Current}}" HorizontalAlignment="Left" Width="75" VerticalAlignment="Top" Margin="5,0,0,0" Click="RemoveShareButton_Click"/>
-            </StackPanel>
-            <StackPanel Margin="0,8,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Label Content="{Binding [AccessMode], Source={x:Static loc:Localization.Current}}" Width="72" Padding="0" VerticalAlignment="Center" HorizontalContentAlignment="Right"/>
-                <ComboBox x:Name="access_combobox" Width="168" IsEnabled="False" Margin="6,0,0,0" SelectedIndex="-1" SelectionChanged="AccessComboBox_SelectionChanged" ToolTip="{Binding [AccessModeTip], Source={x:Static loc:Localization.Current}}">
-                    <ComboBoxItem Content="{Binding [AccessReadOnly], Source={x:Static loc:Localization.Current}}"/>
-                    <ComboBoxItem Content="{Binding [AccessFull], Source={x:Static loc:Localization.Current}}"/>
-                </ComboBox>
             </StackPanel>
 
         </StackPanel>

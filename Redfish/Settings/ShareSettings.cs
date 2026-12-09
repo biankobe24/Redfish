@@ -66,6 +66,30 @@ namespace Redfish
         /// Switches the share between read-only and full access (read, write and create).
         /// Full access keeps the same accounts that may read the share.
         /// </summary>
+        /// <summary>
+        /// 0 = read-only, 1 = full access. Bound to the drop-down of every share row.
+        /// </summary>
+        public int AccessModeIndex
+        {
+            get { return this.ReadOnly ? 0 : 1; }
+            set
+            {
+                if (value < 0 || value > 1)
+                {
+                    return;
+                }
+
+                bool readOnly = (value == 0);
+                if (this.ReadOnly == readOnly)
+                {
+                    return;
+                }
+
+                SetReadOnly(readOnly);
+                OnPropertyChanged("AccessModeIndex");
+            }
+        }
+
         public void SetReadOnly(bool readOnly)
         {
             if (readOnly)
