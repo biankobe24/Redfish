@@ -66,4 +66,7 @@
   <data name="ShareAliasSavedRestart" xml:space="preserve"><value>别名已保存，重启共享后生效。</value></data>
   <data name="OK" xml:space="preserve"><value>确定</value></data>
   <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="EnableSMB3" xml:space="preserve"><value>启用 SMB3</value></data>
+  <data name="EnableSMB3Tip" xml:space="preserve"><value>对支持 SMB3 的客户端协商 SMB 3.0；同时保留 SMB 2.0.2 / 2.1 作为兼容回退。</value></data>
+  <data name="SMB3SavedRestart" xml:space="preserve"><value>SMB3 设置已保存，重启共享后生效。</value></data>
 </root>

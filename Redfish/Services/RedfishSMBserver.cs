@@ -20,7 +20,20 @@ namespace Redfish
                 throw new ArgumentOutOfRangeException(nameof(port), Localization.Localization.Current["InvalidPort"]);
             }
 
-            base.Start(serverAddress, transport, port, true, true, false, null);
+            // SMBLibrary implements SMB 2.0.2 / 2.1 / 3.0. SMB 2 stays enabled so older clients
+            // can still negotiate down; SMB3 capable clients (Windows 8+, macOS, Linux) use 3.0.
+            // The switch is stored in Settings.xml as Settings/SMB3@Enabled (default true).
+            bool enableSMB3;
+            try
+            {
+                enableSMB3 = SettingsHelper.ReadSMB3Enabled();
+            }
+            catch (Exception)
+            {
+                enableSMB3 = true;
+            }
+
+            base.Start(serverAddress, transport, port, true, true, enableSMB3, null);
         }
     }
 }

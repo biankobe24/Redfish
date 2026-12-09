@@ -66,4 +66,7 @@
   <data name="ShareAliasSavedRestart" xml:space="preserve"><value>別名を保存しました。有効にするには共有を再起動してください。</value></data>
   <data name="OK" xml:space="preserve"><value>OK</value></data>
   <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="EnableSMB3" xml:space="preserve"><value>SMB3 を有効化</value></data>
+  <data name="EnableSMB3Tip" xml:space="preserve"><value>SMB3 対応クライアントとは SMB 3.0 で接続します。互換性のため SMB 2.0.2 / 2.1 も利用できます。</value></data>
+  <data name="SMB3SavedRestart" xml:space="preserve"><value>SMB3 の設定を保存しました。有効にするには共有を再起動してください。</value></data>
 </root>

@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Redfish"
         xmlns:loc="clr-namespace:Redfish.Localization"
         mc:Ignorable="d"
-        Title="Redfish" Height="350" Width="650" Language="{Binding XmlLanguage, Source={x:Static loc:Localization.Current}}" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize">
+        Title="Redfish" Height="382" Width="650" Language="{Binding XmlLanguage, Source={x:Static loc:Localization.Current}}" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize">
     <Grid Margin="0,0,0,0">
         <StackPanel Margin="20,40,0,0" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.ColumnSpan="2">
             <StackPanel Orientation="Horizontal" Height="25">
@@ -30,6 +30,9 @@
             </StackPanel>
             <StackPanel Margin="0,12,15,0" Orientation="Horizontal" Height="17">
                 <CheckBox x:Name="log_checkbox" Content="{Binding [EnableLogging], Source={x:Static loc:Localization.Current}}" Margin="110,0,0,0" Click="LogCheckbox_Click" ToolTip="{Binding [EnableLoggingTip], Source={x:Static loc:Localization.Current}}"/>
+            </StackPanel>
+            <StackPanel Margin="0,12,15,0" Orientation="Horizontal" Height="17">
+                <CheckBox x:Name="smb3_checkbox" Content="{Binding [EnableSMB3], Source={x:Static loc:Localization.Current}}" Margin="110,0,0,0" Click="SMB3Checkbox_Click" ToolTip="{Binding [EnableSMB3Tip], Source={x:Static loc:Localization.Current}}"/>
             </StackPanel>
         </StackPanel>
         <StackPanel Margin="0,40,30,0" Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Top" Grid.Column="1">

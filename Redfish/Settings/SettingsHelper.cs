@@ -237,6 +237,45 @@ namespace Redfish
             document.Save(settingsFilePath);
         }
 
+        public static bool ReadSMB3Enabled()
+        {
+            // SMB3 is negotiated by default; SMB2 remains available as a fallback dialect.
+            bool smb3Enabled = true;
+            XmlDocument document = ReadSettingsXML();
+            XmlNode smb3Node = document.SelectSingleNode("Settings/SMB3");
+            if (smb3Node != null && smb3Node.Attributes["Enabled"] != null)
+            {
+                try
+                {
+                    smb3Enabled = bool.Parse(smb3Node.Attributes["Enabled"].Value);
+                }
+                catch
+                { }
+            }
+
+            return smb3Enabled;
+        }
+
+        public static void WriteSMB3Enabled(bool smb3Enabled)
+        {
+            XmlDocument document = ReadSettingsXML();
+            XmlNode smb3Node = document.SelectSingleNode("Settings/SMB3");
+            if (smb3Node == null)
+            {
+                XmlNode settingsNode = document.SelectSingleNode("Settings");
+                XmlElement aNode = document.CreateElement("SMB3");
+                aNode.SetAttribute("Enabled", smb3Enabled.ToString());
+                settingsNode.AppendChild(aNode);
+            }
+            else if (smb3Node is XmlElement)
+            {
+                ((XmlElement)smb3Node).SetAttribute("Enabled", smb3Enabled.ToString());
+            }
+
+            string settingsFilePath = GetSettingsFilePath();
+            document.Save(settingsFilePath);
+        }
+
         public static bool ReadLogEnabled()
         {
             // Logging is on unless the settings file explicitly disables it.

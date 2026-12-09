@@ -174,6 +174,7 @@ namespace Redfish
             this.port_textbox.Text = port.ToString();
 
             this.log_checkbox.IsChecked = SettingsHelper.ReadLogEnabled();
+            this.smb3_checkbox.IsChecked = SettingsHelper.ReadSMB3Enabled();
 
             m_uiReady = true;
             RefreshServiceState();
@@ -488,6 +489,26 @@ namespace Redfish
                 }
             }
             return names;
+        }
+
+        private void SMB3Checkbox_Click(object sender, RoutedEventArgs e)
+        {
+            bool smb3Enabled = this.smb3_checkbox.IsChecked ?? false;
+            try
+            {
+                SettingsHelper.WriteSMB3Enabled(smb3Enabled);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Strings.Current.Format("LogSettingSaveFailed", ex.Message), Strings.Current["Error"]);
+                return;
+            }
+
+            // The dialect is chosen during negotiate, so a restart is required.
+            if (m_standaloneRunning || (this.service_checkbox.IsChecked ?? false))
+            {
+                MessageBox.Show(Strings.Current["SMB3SavedRestart"], Strings.Current["Info"]);
+            }
         }
 
         private void LogCheckbox_Click(object sender, RoutedEventArgs e)

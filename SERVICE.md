@@ -48,6 +48,13 @@ The address picked in the main window is remembered per user: it is stored in th
 settings file, not in `Settings.xml`, and the window falls back to **Any address** when that
 address is no longer present on the machine.
 
+The server negotiates SMB 2.0.2, SMB 2.1 and SMB 3.0; SMB 3.0 is enabled by default and the
+**Enable SMB3** checkbox stores its state as `<SMB3 Enabled="true" />` under `Settings`. SMB 2 stays
+available so older clients negotiate down. The ceiling is SMB 3.0: SMBLibrary does not implement
+SMB 3.0.2 / 3.1.1, and it supports SMB3 signing (AES-CMAC) but not SMB3 encryption
+(AES-CCM transform messages), so a client that requires encrypted SMB cannot connect. Changing the
+setting requires a server restart because the dialect is chosen during negotiate.
+
 Registration uses the quoted absolute path to `Redfish.exe` with `--service`, automatic startup,
 and LocalSystem for newly installed services. Updating an existing service preserves its account.
 Registration does not start the service. Keep the executable and its dependencies at the registered location.
